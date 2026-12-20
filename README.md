@@ -19,7 +19,7 @@ TechStore-PowerBI-Exam/
 ├── power-query/     ← M code for each query
 ├── dax/             ← Calendrier table + all DAX measures
 ├── pbix/            ← TARMIZ_Mokhles_Examen_PowerBI.pbix (open with Power BI Desktop)
-└── docs/images/     ← dashboard screenshot
+└── docs/images/     ← dashboard + data model images
 ```
 
 ---
@@ -37,16 +37,14 @@ The full M code for each query is in [`power-query/`](power-query/).
 
 ## 2. Data model (star schema)
 
-```
-            Produits
-                │ 1
-                │
-Clients ─1───* Ventes *───1─ Magasins
-                │ *
-                │
-                │ 1
-           Calendrier
-```
+![Star schema](docs/images/star_schema.png)
+
+<details>
+<summary>The same model in the Power BI model view</summary>
+
+![Power BI model view](docs/images/model.png)
+
+</details>
 
 - Every relationship is **many-to-one** with **single-direction** filtering.
 - **Calendrier** is a DAX calculated table (`CALENDAR` over 2024). It has Year, Month number, French month and day names, and Quarter columns. Month names sort by month number.
