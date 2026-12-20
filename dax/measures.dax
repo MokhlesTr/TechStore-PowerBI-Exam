@@ -1,0 +1,28 @@
+-- Helper table holding all measures
+Mesures = { 1 }
+
+CA Total = SUM(Ventes[Montant HT])                                   -- 15 550 €
+Nombre Ventes = COUNT(Ventes[Identifiant Vente])                     -- 20
+Panier Moyen = DIVIDE([CA Total], [Nombre Ventes], 0)                -- 777.50 €
+
+Marge Totale =
+SUMX(
+    Ventes,
+    Ventes[Quantite] * (RELATED(Produits[Prix_Unitaire]) - RELATED(Produits[Cout_Unitaire]))
+)                                                                    -- 5 450 €
+Taux de Marge = DIVIDE([Marge Totale], [CA Total], 0)                -- 35.05 %
+
+CA Mois Précédent = CALCULATE([CA Total], DATEADD(Calendrier[Date], -1, MONTH))
+
+Évolution CA (%) =
+VAR MoisActuel = [CA Total]
+VAR MoisPrecedent = [CA Mois Précédent]
+RETURN
+    IF(
+        ISBLANK(MoisPrecedent) || ISBLANK(MoisActuel),
+        BLANK(),
+        DIVIDE(MoisActuel - MoisPrecedent, MoisPrecedent, 0) * 100
+    )
+
+Quantite Vendue = SUM(Ventes[Quantite])                              -- 39
+Produit A Risque = IF(AND([Taux de Marge] < 0.3, [Quantite Vendue] < 10), "A Risque", "OK")

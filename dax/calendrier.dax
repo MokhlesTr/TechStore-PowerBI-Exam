@@ -1,0 +1,11 @@
+-- Calculated table
+Calendrier = CALENDAR(DATE(2024, 1, 1), DATE(2024, 12, 31))
+
+-- Calculated columns on Calendrier
+Année        = YEAR(Calendrier[Date])
+Numéro Mois  = MONTH(Calendrier[Date])
+Nom du Mois  = FORMAT(Calendrier[Date], "MMMM", "fr-FR")   -- sorted by [Numéro Mois]
+Trimestre    = "T" & QUARTER(Calendrier[Date])
+Jour Semaine = FORMAT(Calendrier[Date], "dddd", "fr-FR")
+
+-- Relationship: Ventes[Date de Vente] (many) -> Calendrier[Date] (one), single direction
