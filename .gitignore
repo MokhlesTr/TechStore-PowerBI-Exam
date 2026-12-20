@@ -1,3 +1,9 @@
 .DS_Store
 ~$*
 *.tmp
+
+# Private: exam answers and oral prep (stay on this laptop only)
+PRIVATE_NOTES.md
+1_START_HERE.md
+docs/*Reponses*
+docs/*.pdf
