@@ -2,6 +2,12 @@
 
 Power BI project: data preparation in Power Query, a star-schema model, DAX measures and an interactive dashboard analysing TechStore sales for the first half of 2024.
 
+![TechStore dashboard – Vue d'ensemble](docs/images/dashboard.png)
+
+**Highlights:** 15 550 € revenue · 20 sales · 777.50 € average basket · 35 % margin · Paris = 48 % of revenue
+
+**Stack:** Power BI · Power Query (M) · DAX · star-schema data modelling
+
 **Student:** Mokhles TARMIZ
 **Deadline:** Tuesday 22 December 2026, 18:00
 **Files to hand in:**
@@ -26,7 +32,7 @@ TechStore-PowerBI-Exam/
 ├── power-query/           ← M code of each query (Power Query steps)
 ├── dax/                   ← Calendrier table + all DAX measures
 ├── pbix/                  ← TARMIZ_Mokhles_Examen_PowerBI.pbix
-└── docs/                  ← answers PDF + dashboard screenshots
+└── docs/                  ← answers PDF + dashboard screenshots (images/dashboard.png)
 ```
 
 ---
